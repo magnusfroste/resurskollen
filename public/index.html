@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Resurskollen – jordens naturresurser, geografi åk 4–6</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Resurskollen i geografi åk 4–6: titta på en bild och tryck på rätt naturresurs. Vad saker är gjorda av, var resurserna används och hur användningen påverkar landskapet. Frågan skrivs och läses upp.">
+<meta name="theme-color" content="#FBF7EF">
+<meta name="skolappar:kotten" content="top-right">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Resurskollen</h1>
+    <p class="starttext">Jordens naturresurser. En bild visas och du trycker på det som stämmer. Nivå 1: vad en sak är gjord av och varifrån materialet kommer. Nivå 2: vilken naturresurs som används på en plats. Nivå 3: hur landskapet påverkas när vi använder resurserna. Rätt svar ger en stjärna, och fel kostar inget: du försöker igen.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 4–6, geografi. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, geografi åk 4–6:</strong> ”Jordens naturresurser, till exempel vatten, odlingsmark, skogar och mineraler. Var på jorden olika naturresurser finns och hur människors användning av resurserna påverkar landskapet och människans livsmiljöer.” (GE.4-6.1.2)</p>
+      <p>Appen tränar naturresurser i tre nivåer. Nivå 1: vad en sak är gjord av och vilken naturresurs materialet kommer ifrån (trä från skogen, glas av sand och mineraler, bomull från odlingsmark, koppar från en gruva, vatten). Nivå 2: vilken resurs som används på en plats – en gruva (metaller och mineraler), odlingsmark (mat), skogsbruk (trä), vattenkraft (el av strömmande vatten) och en oljekälla (olja). Nivå 3: hur användningen förändrar landskapet – kalhygge ger erosion, ett dagbrott lämnar ett stort hål, en damm stoppar fiskens vandring, överbetning gör marken bar och konstbevattning kan tömma sjöar och göra jorden salt.</p>
+      <p>Varje scen ritas i kod och frågan skrivs och läses upp, så appen fungerar med ljudet avstängt. Ett fel kostar ingen stjärna; efter ett fel kommer en uppmaning att titta igen, efter två pulserar rätt kort. Kunskapskrav: Skolverket, Lgr22. Fakta: Naturvårdsverket, Sveriges geologiska undersökning (SGU) och läroböcker i geografi åk 4–6. Inga konton, ingen reklam, inga länkar ut, inga uppgifter om barn.</p>
+    </div>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <button id="nivaKnapp" type="button" aria-label="Byt nivå">Nivå 1</button>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  <span id="prickar" aria-hidden="true"></span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <div id="scen" aria-hidden="false"></div>
+  <p id="fragText">Titta på bilden och välj det som stämmer.</p>
+  <div id="kort"></div>
+  <p id="svarText" aria-live="polite"></p>
+  <div id="nastarad"><button id="nasta" type="button" hidden>Nästa</button></div>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <p id="rutaSiffra"></p>
+    <button id="rutaKnapp" type="button">Nivå 2</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
