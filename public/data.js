@@ -40,13 +40,18 @@
   var SCENER = {
     /* Nivå 1 – vad är saken gjord av? */
     stol: function () {
+      // en trästol snett från sidan: ryggstöd med spjälor, sits och fyra ben
       var s = sky(false) + mark(360, '#E8DCC6');
-      s += '<rect x="330" y="140" width="340" height="42" rx="8" fill="#B5793A"/>';
-      s += '<rect x="330" y="140" width="42" height="240" fill="#A96C31"/>';
-      s += '<rect x="628" y="140" width="42" height="240" fill="#A96C31"/>';
-      s += '<rect x="326" y="300" width="348" height="48" rx="8" fill="#C08A4A"/>';
-      s += '<rect x="348" y="348" width="38" height="130" fill="#A96C31"/>';
-      s += '<rect x="614" y="348" width="38" height="130" fill="#A96C31"/>';
+      s += '<rect x="608" y="300" width="34" height="178" fill="#8F5A27"/>';
+      s += '<rect x="376" y="300" width="34" height="178" fill="#8F5A27"/>';
+      s += '<rect x="390" y="120" width="42" height="200" rx="6" fill="#A96C31"/>';
+      s += '<rect x="586" y="120" width="42" height="200" rx="6" fill="#A96C31"/>';
+      s += '<rect x="390" y="120" width="238" height="40" rx="8" fill="#B5793A"/>';
+      s += '<rect x="452" y="160" width="22" height="130" fill="#C08A4A"/><rect x="498" y="160" width="22" height="130" fill="#C08A4A"/><rect x="544" y="160" width="22" height="130" fill="#C08A4A"/>';
+      s += '<path d="M360 290 L660 290 L690 330 L330 330 Z" fill="#C08A4A"/>';
+      s += '<rect x="330" y="330" width="360" height="22" rx="4" fill="#A96C31"/>';
+      s += '<rect x="340" y="352" width="38" height="130" fill="#A96C31"/>';
+      s += '<rect x="642" y="352" width="38" height="130" fill="#A96C31"/>';
       return s;
     },
     glasflaska: function () {
@@ -94,10 +99,16 @@
     aker: function () {
       var s = sky(true) + mark(280, '#E3C97A');
       for (var x = 90; x < 1000; x += 92) s += gras(x, 300, 70, '#C9A94E');
-      s += '<rect x="560" y="392" width="300" height="70" rx="10" fill="#C9453D"/>';
-      s += '<rect x="620" y="330" width="150" height="80" rx="10" fill="#C9453D"/>';
-      s += '<rect x="648" y="300" width="96" height="40" rx="8" fill="#9CC3D6"/>';
-      s += '<circle cx="612" cy="468" r="30" fill="#3A322A"/><circle cx="808" cy="468" r="30" fill="#3A322A"/>';
+      // traktor från sidan: stort bakhjul under hytten, litet framhjul, motorhuv och avgasrör
+      s += '<rect x="690" y="356" width="10" height="70" fill="#3A322A"/>';
+      s += '<rect x="580" y="390" width="270" height="62" rx="10" fill="#C9453D"/>';
+      s += '<rect x="680" y="360" width="170" height="48" rx="10" fill="#C9453D"/>';
+      s += '<rect x="560" y="270" width="130" height="130" rx="10" fill="#C9453D"/>';
+      s += '<rect x="578" y="288" width="94" height="66" rx="6" fill="#9CC3D6"/>';
+      s += '<rect x="552" y="262" width="146" height="16" rx="6" fill="#A8352F"/>';
+      s += '<rect x="694" y="320" width="10" height="44" rx="3" fill="#3A322A"/>';
+      s += '<circle cx="620" cy="444" r="58" fill="#3A322A"/><circle cx="620" cy="444" r="24" fill="#E3B547"/>';
+      s += '<circle cx="812" cy="468" r="32" fill="#3A322A"/><circle cx="812" cy="468" r="13" fill="#E3B547"/>';
       return s;
     },
     skogsbruk: function () {
@@ -116,16 +127,26 @@
       s += '<rect x="360" y="290" width="70" height="230" fill="#BFE0EC"/>';
       s += '<rect x="560" y="290" width="70" height="230" fill="#BFE0EC"/>';
       s += '<ellipse cx="500" cy="150" rx="150" ry="30" fill="#8FC7E2"/>';
+      // elen: en blixt på kraftverket och en ledning till en stolpe
+      s += '<polygon points="510,196 462,262 494,262 476,312 540,236 506,236 528,196" fill="#F2C230" stroke="#B8860B" stroke-width="3"/>';
+      s += '<path d="M700 150 L880 30 L960 30" stroke="#5C5344" stroke-width="4" fill="none"/>';
+      s += '<path d="M880 30 L850 150 M880 30 L910 150 M862 80 L898 80 M856 115 L904 115" stroke="#5C5344" stroke-width="7" fill="none" stroke-linecap="round"/>';
       return s;
     },
     oljepump: function () {
       var s = sky(true) + mark(390, '#C8B89A');
+      // borrhål med olja under marken och en stång från pumpens huvud ned i hålet
+      s += '<rect x="384" y="440" width="12" height="80" fill="#3A322A"/>';
+      s += '<ellipse cx="390" cy="508" rx="70" ry="12" fill="#2B2520"/>';
+      s += '<line x1="390" y1="276" x2="390" y2="452" stroke="#8C8C8C" stroke-width="6"/>';
+      s += '<rect x="364" y="440" width="52" height="18" rx="4" fill="#6E6758"/>';
       s += '<rect x="300" y="450" width="400" height="44" rx="8" fill="#5C5344"/>';
-      s += '<line x1="360" y1="450" x2="470" y2="250" stroke="#5C5344" stroke-width="22" stroke-linecap="round"/>';
+      s += '<line x1="440" y1="450" x2="510" y2="250" stroke="#5C5344" stroke-width="22" stroke-linecap="round"/>';
       s += '<line x1="640" y1="450" x2="530" y2="250" stroke="#5C5344" stroke-width="22" stroke-linecap="round"/>';
-      s += '<line x1="380" y1="250" x2="700" y2="210" stroke="#6E6758" stroke-width="26" stroke-linecap="round"/>';
+      s += '<line x1="410" y1="240" x2="700" y2="210" stroke="#6E6758" stroke-width="26" stroke-linecap="round"/>';
       s += '<circle cx="700" cy="212" r="46" fill="#3A322A"/>';
-      s += '<rect x="360" y="234" width="60" height="34" rx="8" fill="#B87333"/>';
+      s += '<path d="M420 210 Q370 214 372 280 L408 280 Q410 250 430 250 Z" fill="#B87333"/>';
+      s += '<path d="M470 500 q12 -22 24 0 a12 12 0 0 1 -24 0 Z" fill="#2B2520"/>';
       return s;
     },
 
